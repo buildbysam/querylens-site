@@ -1,0 +1,6 @@
+{
+  "name": "querylens-site",
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "compatibility_date": "2026-12-13",
+  "pages_build_output_dir": "./dist"
+}

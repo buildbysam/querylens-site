@@ -1,0 +1,10 @@
+---
+/*
+ * Replaces Starlight's ThemeProvider. QueryLens is dark only, so the theme is fixed instead of
+ * being read from localStorage or the system preference.
+ */
+---
+
+<script is:inline>
+	document.documentElement.dataset.theme = 'dark';
+</script>

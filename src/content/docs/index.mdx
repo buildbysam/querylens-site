@@ -1,40 +1,67 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: QueryLens
+description: Self-hosted, read-only performance monitoring for PostgreSQL. Register databases, collect statistics on a schedule and browse them as plain tables.
+template: splash
 hero:
-  tagline: Congrats on setting up a new Starlight project!
+  title: QueryLens
+  tagline: Read-only performance monitoring for PostgreSQL. Register your databases, let QueryLens collect statistics on a schedule, and read the results as plain tables in one self-hosted app.
   image:
-    file: ../../assets/houston.webp
+    file: ../../assets/querylens.webp
+    alt: QueryLens logo
   actions:
-    - text: Example Guide
-      link: /guides/example/
+    - text: Get started
+      link: /getting-started/quick-start/
       icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
-      icon: external
-      variant: minimal
+    - text: How it works
+      link: /concepts/architecture/
+      variant: secondary
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+import FeatureGrid from '../../components/FeatureGrid.astro';
+import Screenshots from '../../components/Screenshots.astro';
 
-## Next steps
+## What it does
 
-<CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
-	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
-	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
-	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
-	</Card>
+QueryLens connects to the PostgreSQL databases you register, reads their statistics views at a fixed interval and stores every result unchanged. You browse those snapshots in a server-rendered web interface. It never writes to a monitored database.
+
+<FeatureGrid />
+
+## How it works
+
+One Node.js process serves the web interface and runs the collector. The collector opens a short read-only session to each database, reads the configured views, and writes one snapshot per view to QueryLens's own metadata database.
+
+```mermaid
+flowchart LR
+    scheduler["Scheduler<br/>every 60 s"] --> collector["Collector"]
+    collector -->|"read-only session"| target[("Your PostgreSQL<br/>databases")]
+    target -->|"pg_stat_* rows"| collector
+    collector -->|"one snapshot per view"| meta[("Metadata<br/>database")]
+    meta --> ui["Web interface"]
+    ui -->|"tables, refreshed<br/>every 30 s"| you(["You"])
+```
+
+The [architecture overview](/concepts/architecture/) walks through each part, and the [collection cycle](/concepts/collection-cycle/) page covers what happens on every tick.
+
+## Try it
+
+With Docker and Compose installed, three commands get you a running instance on `http://localhost:8000`.
+
+```bash
+cp .env.example .env   # set POSTGRES_PASSWORD, the four secrets and APP_ORIGIN
+docker compose up --build -d
+docker compose run --rm migrate node scripts/create-admin.js --name "Ada Lovelace" --email ada@example.com
+```
+
+The [quick start](/getting-started/quick-start/) explains each step and the values `.env` needs.
+
+<Screenshots />
+
+## Read the docs
+
+<CardGrid>
+	<LinkCard title="Getting started" description="Install QueryLens, create the first account and register a database." href="/getting-started/introduction/" />
+	<LinkCard title="How it works" description="Architecture, the request pipeline, the collector and how snapshots are stored." href="/concepts/architecture/" />
+	<LinkCard title="Guides" description="Everyday tasks, extending QueryLens and deploying it." href="/guides/register-a-database/" />
+	<LinkCard title="Reference" description="Configuration, the HTTP API, the data model and error pages." href="/reference/configuration/" />
 </CardGrid>

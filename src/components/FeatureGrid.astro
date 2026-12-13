@@ -1,0 +1,104 @@
+---
+/*
+ * Landing page feature cards. Icons are copies of the application's own SVG icons
+ * (querylens/public/images/icons) so the site and the product share one icon set.
+ */
+import CameraIcon from '../assets/icons/camera.svg';
+import CheckCircleIcon from '../assets/icons/check-circle.svg';
+import ClockIcon from '../assets/icons/clock.svg';
+import DatabaseIcon from '../assets/icons/database.svg';
+import HeartPulseIcon from '../assets/icons/heart-pulse.svg';
+import InboxIcon from '../assets/icons/inbox.svg';
+
+const features = [
+	{
+		Icon: DatabaseIcon,
+		title: 'Register databases',
+		body: 'Add a PostgreSQL connection, test it, then save it. The password is encrypted with AES-256-GCM before it is stored.',
+	},
+	{
+		Icon: ClockIcon,
+		title: 'Collect on a schedule',
+		body: 'Every 60 seconds by default, QueryLens reads database, session, table and index statistics, plus pg_stat_statements when the extension is installed.',
+	},
+	{
+		Icon: InboxIcon,
+		title: 'Keep the raw rows',
+		body: 'Each view is saved as an immutable snapshot, exactly as PostgreSQL returned it, column order included.',
+	},
+	{
+		Icon: CameraIcon,
+		title: 'Browse snapshots',
+		body: 'Pick a database and a view and read the latest snapshot as a table. The page checks for new data every 30 seconds.',
+	},
+	{
+		Icon: HeartPulseIcon,
+		title: 'Watch QueryLens itself',
+		body: 'A health page covers the metadata database, the collector and the scheduler, with recent history and an internal event log.',
+	},
+	{
+		Icon: CheckCircleIcon,
+		title: 'Read-only by design',
+		body: 'Monitoring sessions run with default_transaction_read_only, so PostgreSQL rejects any write QueryLens might attempt.',
+	},
+];
+---
+
+<ul class="ql-features not-content" role="list">
+	{
+		features.map(({ Icon, title, body }) => (
+			<li class="ql-feature">
+				<span class="ql-feature-icon" aria-hidden="true">
+					<Icon width={20} height={20} />
+				</span>
+				<h3>{title}</h3>
+				<p>{body}</p>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.ql-features {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+		gap: 1rem;
+		margin: 1.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.ql-feature {
+		margin: 0;
+		padding: 1.25rem;
+		background-color: var(--ql-surface);
+		border: 1px solid var(--ql-border-subtle);
+		border-radius: 0.75rem;
+		transition: border-color 150ms ease;
+	}
+	.ql-feature:hover {
+		border-color: var(--ql-brand-700);
+	}
+	.ql-feature-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		margin-bottom: 0.875rem;
+		color: var(--ql-brand-400);
+		background-color: var(--ql-brand-900);
+		border-radius: 0.5rem;
+	}
+	.ql-feature h3 {
+		margin: 0 0 0.375rem;
+		font-size: var(--sl-text-base);
+		font-weight: 600;
+		color: var(--ql-text-primary);
+	}
+	.ql-feature p {
+		margin: 0;
+		font-size: var(--sl-text-sm);
+		line-height: 1.6;
+		color: var(--ql-text-secondary);
+	}
+</style>

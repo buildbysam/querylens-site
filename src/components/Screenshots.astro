@@ -7,65 +7,74 @@
  * While the folder holds no images, this component renders nothing, so the page never shows
  * empty placeholders.
  */
-import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/screenshots/*.{png,jpg,jpeg,webp,avif}', {
-	eager: true,
-});
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/screenshots/*.{png,jpg,jpeg,webp,avif}",
+  {
+    eager: true,
+  },
+);
 
 const shots = Object.entries(files)
-	.sort(([a], [b]) => a.localeCompare(b))
-	.map(([path, mod]) => {
-		const name = path.split('/').pop()!.replace(/\.[^.]+$/, '');
-		const caption = name
-			.replace(/^\d+[-_ ]*/, '')
-			.replace(/[-_]+/g, ' ')
-			.replace(/^\w/, (c) => c.toUpperCase());
-		return { src: mod.default, caption };
-	});
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([path, mod]) => {
+    const name = path
+      .split("/")
+      .pop()!
+      .replace(/\.[^.]+$/, "");
+    const caption = name
+      .replace(/^\d+[-_ ]*/, "")
+      .replace(/[-_]+/g, " ")
+      .replace(/^\w/, (c) => c.toUpperCase());
+    return { src: mod.default, caption };
+  });
 ---
 
-{
-	shots.length > 0 && (
-		<section class="ql-screenshots not-content" aria-labelledby="screenshots">
-			<h2 id="screenshots">Screenshots</h2>
-			<div class="ql-shots">
-				{shots.map(({ src, caption }) => (
-					<figure>
-						<Image src={src} alt={caption} widths={[640, 960, 1280]} sizes="(min-width: 50rem) 50vw, 100vw" />
-						<figcaption>{caption}</figcaption>
-					</figure>
-				))}
-			</div>
-		</section>
-	)
-}
+{shots.length > 0 && (
+  <section class="ql-screenshots not-content" aria-labelledby="screenshots">
+    <h2 id="screenshots">Screenshots</h2>
+    <div class="ql-shots">
+      {shots.map(({ src, caption }) => (
+        <figure>
+          <Image
+            src={src}
+            alt={caption}
+            widths={[640, 960, 1280]}
+            sizes="(min-width: 50rem) 50vw, 100vw"
+          />
+          <figcaption>{caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}
 
 <style>
-	.ql-screenshots h2 {
-		margin: 3rem 0 1rem;
-		font-size: var(--sl-text-h2);
-		color: var(--ql-text-primary);
-	}
-	.ql-shots {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
-		gap: 1.25rem;
-	}
-	figure {
-		margin: 0;
-	}
-	figure :global(img) {
-		display: block;
-		width: 100%;
-		height: auto;
-		border: 1px solid var(--ql-border-subtle);
-		border-radius: 0.75rem;
-	}
-	figcaption {
-		margin-top: 0.5rem;
-		font-size: var(--sl-text-xs);
-		color: var(--ql-text-muted);
-	}
+  .ql-screenshots h2 {
+    margin: 3rem 0 1rem;
+    font-size: var(--sl-text-h2);
+    color: var(--ql-text-primary);
+  }
+  .ql-shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: 1.25rem;
+  }
+  figure {
+    margin: 0;
+  }
+  figure :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--ql-border-subtle);
+    border-radius: 0.75rem;
+  }
+  figcaption {
+    margin-top: 0.5rem;
+    font-size: var(--sl-text-xs);
+    color: var(--ql-text-muted);
+  }
 </style>

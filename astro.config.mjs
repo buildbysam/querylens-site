@@ -72,7 +72,7 @@ export default defineConfig({
 			title: 'QueryLens',
 			description:
 				'Self-hosted, read-only performance monitoring for PostgreSQL. Documentation for running, using and extending QueryLens.',
-			logo: { src: './src/assets/querylens.webp', alt: 'QueryLens' },
+			logo: { src: './src/assets/querylens.webp', alt: 'QueryLens', replacesTitle: true },
 			favicon: '/favicon.png',
 			head: [
 				{ tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },

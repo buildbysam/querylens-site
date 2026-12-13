@@ -172,3 +172,27 @@ body {
 	background-color: var(--ql-brand-900);
 	color: var(--ql-text-primary);
 }
+
+/* Header: logo only, slightly smaller than Starlight's default */
+.site-title img {
+	height: 2rem;
+	width: auto;
+}
+
+/* Header: search centred between the logo and the right-hand icons */
+@media (min-width: 50rem) {
+	.header {
+		grid-template-columns: 1fr minmax(0, 26rem) 1fr;
+	}
+	.header > :nth-child(2) {
+		justify-content: center;
+	}
+	.header > :nth-child(2) site-search,
+	.header > :nth-child(2) button[data-open-modal] {
+		width: 100%;
+		max-width: 26rem;
+	}
+	.header > .right-group {
+		justify-content: flex-end;
+	}
+}

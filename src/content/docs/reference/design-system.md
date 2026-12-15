@@ -124,4 +124,4 @@ To add an icon, put `public/images/icons/<name>.svg` in place and add the name t
 
 ## Logo
 
-The mark is `public/images/querylens.webp`, with `querylens.png` as a fallback: a teal database and magnifier on a dark rounded tile. The artwork predates the Abyssal Blue palette and has not been recoloured. It contains no wordmark. `LogoMark` renders the image in a `<picture>` element, and `Logo` adds the "QueryLens" wordmark next to it. The favicon is `public/favicon/favicon.png`.
+The mark is `public/images/querylens.webp`, with `querylens.png` as a fallback: a blue database and magnifier, in `brand-400`, on a dark rounded tile. It contains no wordmark. `LogoMark` renders the image in a `<picture>` element, and `Logo` adds the "QueryLens" wordmark next to it. The favicon is `public/favicon/favicon.png`.

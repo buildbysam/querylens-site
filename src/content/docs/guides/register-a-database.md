@@ -12,10 +12,10 @@ Registering a database tells QueryLens to include it in every collection cycle. 
 
    | Field | Rules |
    | --- | --- |
-   | Name | 1 to 100 characters. Only used for display; duplicates are allowed. |
+   | Display name | 1 to 100 characters. How the database is labelled in QueryLens; never sent to PostgreSQL. Duplicates are allowed. |
    | Host | Hostname or IP address, up to 255 characters. Letters, digits, `.`, `-`, `_`, `:`, `[` and `]`. |
    | Port | 1 to 65535. Defaults to 5432. |
-   | Database | The database name, up to 63 characters. |
+   | Database | The PostgreSQL database to connect to, such as `postgres`, up to 63 characters. One server usually holds several; the table and index views only cover this one. |
    | Username | Up to 63 characters. |
    | Password | Up to 1024 characters. May be empty if the server does not ask for one. |
 

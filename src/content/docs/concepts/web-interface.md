@@ -7,22 +7,22 @@ The interface is rendered on the server with Hono JSX. Alpine.js adds behaviour 
 
 ## Pages and layouts
 
-| Page | Route | Layout | Component |
-| --- | --- | --- | --- |
-| Sign in | `/login` | `AuthLayout` | `modules/pages/LoginPage.tsx` |
-| Databases | `/app/databases` | `AppLayout` | `modules/pages/DatabasesPage.tsx` |
-| Snapshots | `/app/snapshots` | `AppLayout` | `modules/pages/SnapshotsPage.tsx` |
-| Platform health | `/health` | `AppLayout` | `modules/pages/HealthPage.tsx` |
-| Error pages | any failure | `StandaloneLayout` | `modules/pages/ErrorPage.tsx` |
+| Page            | Route            | Layout             | Component                         |
+| --------------- | ---------------- | ------------------ | --------------------------------- |
+| Sign in         | `/login`         | `AuthLayout`       | `modules/pages/LoginPage.tsx`     |
+| Databases       | `/app/databases` | `AppLayout`        | `modules/pages/DatabasesPage.tsx` |
+| Snapshots       | `/app/snapshots` | `AppLayout`        | `modules/pages/SnapshotsPage.tsx` |
+| Platform health | `/health`        | `AppLayout`        | `modules/pages/HealthPage.tsx`    |
+| Error pages     | any failure      | `StandaloneLayout` | `modules/pages/ErrorPage.tsx`     |
 
 The layouts live in `src/shared/views/layouts/`:
 
-| Layout | What it renders |
-| --- | --- |
-| `Document` | The `<html>` and `<head>`: JetBrains Mono from Google Fonts, the favicon, `/css/styles.css`, and the page's script modules. |
-| `AppLayout` | A 56 px sticky top bar, a 240 px sidebar (icons only from 768 to 1023 px, a drawer below 768 px), the content area up to 1440 px wide and the toast region. |
-| `AuthLayout` | A centred column on the app background. |
-| `StandaloneLayout` | The logo and a centred 520 px column, used by error pages. |
+| Layout             | What it renders                                                                                                                                             |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Document`         | The `<html>` and `<head>`: JetBrains Mono from Google Fonts, the favicon, `/css/styles.css`, and the page's script modules.                                 |
+| `AppLayout`        | A 56 px sticky top bar, a 240 px sidebar (icons only from 768 to 1023 px, a drawer below 768 px), the content area up to 1440 px wide and the toast region. |
+| `AuthLayout`       | A centred column on the app background.                                                                                                                     |
+| `StandaloneLayout` | The logo and a centred 520 px column, used by error pages.                                                                                                  |
 
 Pages are thin. A route loads the data and passes it to the page component, which composes shared components from `src/shared/views/components/`. Components never fetch data.
 
@@ -93,16 +93,16 @@ The viewer has no per-view configuration. `features/snapshots/columns.js` derive
 - **Columns** are the keys of the first row, in order, so the table follows the view's own column order.
 - **Headers** are the keys in title case: `xact_commit` becomes "Xact Commit".
 - **Numeric columns** are those whose first non-null value (looking at up to 50 rows) is a number or numeric text. They are right aligned with tabular figures.
-- **Null** shows as `—`; arrays and objects show as JSON.
+- **Null** shows as `-`; arrays and objects show as JSON.
 
-| State | Shown when |
-| --- | --- |
-| Table | The latest snapshot of the view has rows. |
-| "This view returned no rows" | The latest snapshot is empty. |
-| Skeleton | A different view is loading. |
-| "No snapshots collected yet" | The database has no snapshots at all. |
+| State                                 | Shown when                                                                                  |
+| ------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Table                                 | The latest snapshot of the view has rows.                                                   |
+| "This view returned no rows"          | The latest snapshot is empty.                                                               |
+| Skeleton                              | A different view is loading.                                                                |
+| "No snapshots collected yet"          | The database has no snapshots at all.                                                       |
 | "View not available on this database" | Other views exist but not this one, for example `pg_stat_statements` without the extension. |
-| "Couldn't load snapshots." with Retry | A fetch failed. |
+| "Couldn't load snapshots." with Retry | A fetch failed.                                                                             |
 
 ## In-place refresh
 

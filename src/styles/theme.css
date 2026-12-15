@@ -1,28 +1,52 @@
 /*
  * QueryLens site theme.
- * Maps the application's Midnight Teal tokens onto Starlight's variables so the docs look like
+ * Maps the application's Abyssal Blue tokens onto Starlight's variables so the docs look like
  * the product. The application is dark only, so only the dark theme is defined.
+ * The --ql-* values match the @theme block in querylens/src/global.css; keep them in sync, and
+ * keep the Mermaid palette in astro.config.mjs in sync with both.
  */
 
 :root,
 :root[data-theme='dark'] {
 	color-scheme: dark;
 
-	/* application tokens */
-	--ql-app: #0b1120;
-	--ql-sidebar: #0f172a;
-	--ql-surface: #111827;
-	--ql-elevated: #1e293b;
-	--ql-border: #334155;
-	--ql-border-subtle: #1e293b;
-	--ql-text-primary: #f1f5f9;
-	--ql-text-secondary: #94a3b8;
-	--ql-text-muted: #64748b;
-	--ql-brand-100: #ccfbf1;
-	--ql-brand-400: #2dd4bf;
-	--ql-brand-600: #0d9488;
-	--ql-brand-700: #0f766e;
-	--ql-brand-900: #134e4a;
+	/* backgrounds */
+	--ql-app: #080d18;
+	--ql-sidebar: #101a2a;
+	--ql-surface: #19283b;
+	--ql-elevated: #22334a;
+
+	/* borders */
+	--ql-border: #2b4058;
+	--ql-border-subtle: #1d2c40;
+
+	/* typography */
+	--ql-text-primary: #eaf1f8;
+	--ql-text-secondary: #9aadc2;
+	--ql-text-muted: #687d94;
+
+	/* brand: Abyssal Blue */
+	--ql-brand-100: #c1eaf4;
+	--ql-brand-400: #55b8d5;
+	--ql-brand-500: #369dbd;
+	--ql-brand-600: #287f9f;
+	--ql-brand-900: #17445b;
+	/* primary hover: brand-600 darkened so white labels stay readable, as in the application */
+	--ql-brand-700: color-mix(in srgb, var(--ql-brand-600) 85%, black);
+
+	/* semantic colours */
+	--ql-success: #34d399;
+	--ql-warning: #fbbf24;
+	--ql-danger: #f87171;
+	--ql-info: #60a5fa;
+
+	/* chart colours */
+	--ql-chart-1: #55b8d5;
+	--ql-chart-2: #60a5fa;
+	--ql-chart-3: #a78bfa;
+	--ql-chart-4: #34d399;
+	--ql-chart-5: #fbbf24;
+	--ql-chart-6: #f472b6;
 
 	/* typography: JetBrains Mono everywhere, as in the application */
 	--sl-font: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
@@ -55,22 +79,26 @@
 	--sl-color-hairline-light: var(--ql-border);
 	--sl-color-hairline: var(--ql-border-subtle);
 	--sl-color-hairline-shade: var(--ql-app);
-	--sl-color-backdrop-overlay: rgb(11 17 32 / 0.8);
+	--sl-color-backdrop-overlay: color-mix(in srgb, var(--ql-app) 80%, transparent);
 
-	/* status colours, the same as the application's semantic tokens */
-	--sl-color-green: #22c55e;
-	--sl-color-green-low: #14532d;
-	--sl-color-green-high: #bbf7d0;
-	--sl-color-orange: #f59e0b;
-	--sl-color-orange-low: #78350f;
-	--sl-color-orange-high: #fde68a;
-	--sl-color-red: #ef4444;
-	--sl-color-red-low: #7f1d1d;
-	--sl-color-red-high: #fecaca;
-	--sl-color-blue: #3b82f6;
-	--sl-color-blue-low: #1e3a8a;
-	--sl-color-blue-high: #bfdbfe;
-	/* Starlight uses purple for tips and cards; QueryLens uses its brand teal instead */
+	/*
+	 * Status colours for asides and badges. "low" is the tinted background (25% of the colour over
+	 * the page, the same tint the application uses), "high" the readable text on it.
+	 */
+	--sl-color-green: var(--ql-success);
+	--sl-color-green-low: color-mix(in srgb, var(--ql-success) 25%, var(--ql-app));
+	--sl-color-green-high: color-mix(in srgb, var(--ql-success) 35%, var(--ql-text-primary));
+	--sl-color-orange: var(--ql-warning);
+	--sl-color-orange-low: color-mix(in srgb, var(--ql-warning) 25%, var(--ql-app));
+	--sl-color-orange-high: color-mix(in srgb, var(--ql-warning) 35%, var(--ql-text-primary));
+	--sl-color-red: var(--ql-danger);
+	--sl-color-red-low: color-mix(in srgb, var(--ql-danger) 25%, var(--ql-app));
+	--sl-color-red-high: color-mix(in srgb, var(--ql-danger) 35%, var(--ql-text-primary));
+	--sl-color-blue: var(--ql-info);
+	--sl-color-blue-low: color-mix(in srgb, var(--ql-info) 25%, var(--ql-app));
+	--sl-color-blue-high: color-mix(in srgb, var(--ql-info) 35%, var(--ql-text-primary));
+
+	/* Starlight uses purple for tips and accented cards; QueryLens uses its brand blue */
 	--sl-color-purple: var(--ql-brand-400);
 	--sl-color-purple-low: var(--ql-brand-900);
 	--sl-color-purple-high: var(--ql-brand-100);
@@ -85,7 +113,7 @@ body {
 	letter-spacing: -0.01em;
 }
 
-/* Primary buttons match the application's: teal fill, white label, 8px radius */
+/* Primary buttons match the application's: brand fill, white label, 8px radius */
 .sl-link-button {
 	border-radius: 0.5rem;
 	font-weight: 500;
@@ -162,9 +190,9 @@ body {
 	overflow-x: auto;
 }
 
-/* Focus ring in the brand teal */
+/* Focus ring in the brand blue: brand-400 keeps 3:1 or better on every background */
 :focus-visible {
-	outline: 2px solid var(--ql-brand-600);
+	outline: 2px solid var(--ql-brand-400);
 	outline-offset: 2px;
 }
 

@@ -3,18 +3,20 @@ import starlight from '@astrojs/starlight';
 import mermaid from 'astro-mermaid';
 import { defineConfig } from 'astro/config';
 
-// Midnight Teal, the palette used by the QueryLens application itself.
+// Abyssal Blue, the palette used by the QueryLens application itself. Mermaid needs literal
+// colours, so these mirror the --ql-* tokens in src/styles/theme.css; keep the two in sync.
 const palette = {
-	app: '#0B1120',
-	sidebar: '#0F172A',
-	surface: '#111827',
-	elevated: '#1E293B',
-	border: '#334155',
-	textPrimary: '#F1F5F9',
-	textSecondary: '#94A3B8',
-	textMuted: '#64748B',
-	brand600: '#0D9488',
-	brand900: '#134E4A',
+	app: '#080D18',
+	sidebar: '#101A2A',
+	surface: '#19283B',
+	elevated: '#22334A',
+	border: '#2B4058',
+	textPrimary: '#EAF1F8',
+	textSecondary: '#9AADC2',
+	textMuted: '#687D94',
+	brand600: '#287F9F',
+	brand900: '#17445B',
+	chart: ['#55B8D5', '#60A5FA', '#A78BFA', '#34D399', '#FBBF24', '#F472B6'],
 };
 
 const font = '"JetBrains Mono", ui-monospace, monospace';
@@ -65,6 +67,14 @@ export default defineConfig({
 					activationBorderColor: palette.brand600,
 					attributeBackgroundColorOdd: palette.surface,
 					attributeBackgroundColorEven: palette.sidebar,
+					// chart series: pie slices and the colour scale used by journey, timeline and mindmap
+					...Object.fromEntries(palette.chart.map((colour, i) => [`pie${i + 1}`, colour])),
+					...Object.fromEntries(palette.chart.map((colour, i) => [`cScale${i}`, colour])),
+					pieStrokeColor: palette.app,
+					pieOuterStrokeColor: palette.border,
+					pieTitleTextColor: palette.textPrimary,
+					pieSectionTextColor: palette.app,
+					pieLegendTextColor: palette.textSecondary,
 				},
 			},
 		}),

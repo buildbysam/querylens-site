@@ -43,7 +43,7 @@ description: The pnpm scripts, the repository layout and what each module expose
     ├── index.ts                 process entry: server, scheduler, sampler, shutdown
     ├── app.ts                   createApp(): middleware and routes, no side effects
     ├── config.ts                environment loading and validation
-    ├── global.css               Tailwind entry, Midnight Teal tokens, base styles
+    ├── global.css               Tailwind entry, Abyssal Blue tokens, base styles
     ├── types.ts                 Hono context variables
     ├── modules/
     │   ├── auth/                /login, /auth/login, /auth/logout
@@ -78,7 +78,7 @@ Source files import each other through the `@/` alias, which points at `src/`. I
 | --- | --- |
 | Feature isolation | Modules use each other only through exported functions. |
 | Thin pages | Pages compose shared components and receive data from their route. |
-| Tokens only | Colours come from the Midnight Teal tokens in `src/global.css`; no hex values in JSX. |
+| Tokens only | Colours come from the Abyssal Blue tokens in `src/global.css`; no hex values in JSX. |
 | Server first | Alpine.js only where a page needs interaction. |
 | No inline scripts | Client code lives in `public/js` modules; JSX passes options with `alpineData()`. |
 | Read-only monitoring | Collection never modifies monitored databases. |

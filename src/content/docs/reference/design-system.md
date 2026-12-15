@@ -1,59 +1,77 @@
 ---
 title: Design system
-description: The Midnight Teal palette, typography, components and icons used by the QueryLens interface.
+description: The Abyssal Blue palette, typography, components and icons used by the QueryLens interface.
 ---
 
-QueryLens has a single dark theme called Midnight Teal: deep navy surfaces, slate text and a teal accent. This site uses the same tokens.
+QueryLens has a single dark theme called Abyssal Blue: deep navy surfaces, cool grey text and an ocean blue accent. This site uses the same tokens.
 
 ## Colour tokens
 
 The palette is defined once, in the `@theme` block of `src/global.css`. Each token is both a Tailwind utility and a CSS variable, for example `bg-surface` and `var(--color-surface)`. Tailwind's default palette is removed, so these are the only colours that exist and no hex value appears in JSX.
 
+A few tokens the interface needs are not separate colours. They are derived from the palette in `global.css` with `color-mix()` or by pointing at another token, so the hex values below are the whole palette.
+
 ### Brand
 
 | Token | Value | Used for |
 | --- | --- | --- |
-| `brand-100` | `#CCFBF1` | Light accents |
-| `brand-400` | `#2DD4BF` | Links, selected navigation text |
-| `brand-600` | `#0D9488` | Primary buttons, focus ring |
-| `brand-700` | `#0F766E` | Primary button hover |
-| `brand-900` | `#134E4A` | Selected navigation background |
+| `brand-100` | `#C1EAF4` | Light accent text on brand backgrounds |
+| `brand-400` | `#55B8D5` | Links, selected navigation text, the focus ring |
+| `brand-500` | `#369DBD` | Bright accent |
+| `brand-600` | `#287F9F` | Primary buttons |
+| `brand-700` | `brand-600` darkened by 15% | Primary button hover |
+| `brand-900` | `#17445B` | Selected navigation background |
+
+The primary hover goes darker rather than lighter on purpose: white text on `brand-600` has a contrast ratio of 4.5:1, and darkening raises it to 5.9:1, while `brand-500` would drop it to 3.1:1.
 
 ### Surfaces
 
 | Token | Value | Used for |
 | --- | --- | --- |
-| `app` | `#0B1120` | Page background |
-| `sidebar` | `#0F172A` | Sidebar |
-| `surface` | `#111827` | Cards and panels |
-| `elevated` | `#1E293B` | Popovers and raised elements |
-| `table-header`, `hover` | `#1E293B` | Table headers and hovered rows |
-| `input` | `#0F172A` | Form fields |
+| `app` | `#080D18` | Page background |
+| `sidebar` | `#101A2A` | Sidebar |
+| `surface` | `#19283B` | Cards and panels |
+| `elevated` | `#22334A` | Popovers and raised elements |
+| `table-header`, `hover` | same as `elevated` | Table headers and hovered rows |
+| `input` | same as `sidebar` | Form fields |
 
 ### Text and borders
 
 | Token | Value | Used for |
 | --- | --- | --- |
-| `text-primary` | `#F1F5F9` | Body text and headings |
-| `text-secondary` | `#94A3B8` | Supporting text |
-| `text-muted` | `#64748B` | Hints and metadata |
-| `text-inverse` | `#FFFFFF` | Text on teal buttons |
-| `border` | `#334155` | Inputs, popovers, secondary buttons |
-| `border-subtle` | `#1E293B` | Cards and dividers |
-| `border-focus` | `#0D9488` | Focused fields |
-| `border-hover` | `#64748B` | Hovered fields |
+| `text-primary` | `#EAF1F8` | Body text and headings |
+| `text-secondary` | `#9AADC2` | Supporting text |
+| `text-muted` | `#687D94` | Hints and metadata |
+| `text-inverse` | `#FFFFFF` | Text on brand buttons |
+| `border` | `#2B4058` | Inputs, popovers, secondary buttons |
+| `border-subtle` | `#1D2C40` | Cards and dividers |
+| `border-focus` | same as `brand-400` | Focused fields |
+| `border-hover` | same as `text-muted` | Hovered fields |
 
 ### Status
 
 | Token | Colour | Background |
 | --- | --- | --- |
-| `success` | `#22C55E` | `#14532D` |
-| `warning` | `#F59E0B` | `#78350F` |
-| `danger` | `#EF4444` | `#7F1D1D` |
-| `info` | `#3B82F6` | `#1E3A8A` |
-| `inactive` | `#64748B` | |
+| `success` | `#34D399` | 25% of the colour over `app` |
+| `warning` | `#FBBF24` | 25% of the colour over `app` |
+| `danger` | `#F87171` | 25% of the colour over `app` |
+| `info` | `#60A5FA` | 25% of the colour over `app` |
+| `inactive` | same as `text-muted` | |
 
-Status colours are used only for status, never for decoration, and always together with a label.
+The backgrounds are the `success-bg`, `warning-bg`, `danger-bg` and `info-bg` tokens. Each status colour reads at better than 4.5:1 on its own background. Status colours are used only for status, never for decoration, and always together with a label.
+
+### Charts
+
+| Token | Value |
+| --- | --- |
+| `chart-1` | `#55B8D5` |
+| `chart-2` | `#60A5FA` |
+| `chart-3` | `#A78BFA` |
+| `chart-4` | `#34D399` |
+| `chart-5` | `#FBBF24` |
+| `chart-6` | `#F472B6` |
+
+Use the series in order. The interface has no charts today; the tokens are there so any future chart, and the diagrams on this site, share one set of colours.
 
 ### Common combinations
 
@@ -64,6 +82,20 @@ Status colours are used only for status, never for decoration, and always togeth
 | Active navigation item | `bg-brand-900 text-brand-400` |
 | Card | `bg-surface border border-border-subtle` |
 | Input | `bg-input border border-border focus:border-border-focus` |
+
+### Contrast
+
+| Pair | Ratio |
+| --- | --- |
+| `text-primary` on `surface` | 13.1:1 |
+| `text-secondary` on `surface` | 6.5:1 |
+| `text-muted` on `app` | 4.6:1 |
+| `text-muted` on `surface` | 3.5:1 |
+| `brand-400` on `app` | 8.5:1 |
+| `brand-400` on `brand-900` | 4.6:1 |
+| White on `brand-600` | 4.5:1 |
+
+`text-muted` is meant for secondary labels and metadata. On cards and raised surfaces it falls below 4.5:1, so do not use it for anything a user has to read to complete a task.
 
 Tailwind only scans `src/` and `public/js/` for class names (`@source` in `global.css`), so local and Docker builds produce the same CSS.
 
@@ -92,4 +124,4 @@ To add an icon, put `public/images/icons/<name>.svg` in place and add the name t
 
 ## Logo
 
-The mark is `public/images/querylens.webp`, with `querylens.png` as a fallback: a teal database and magnifier on a dark rounded tile. It contains no wordmark. `LogoMark` renders the image in a `<picture>` element, and `Logo` adds the "QueryLens" wordmark next to it. The favicon is `public/favicon/favicon.png`.
+The mark is `public/images/querylens.webp`, with `querylens.png` as a fallback: a teal database and magnifier on a dark rounded tile. The artwork predates the Abyssal Blue palette and has not been recoloured. It contains no wordmark. `LogoMark` renders the image in a `<picture>` element, and `Logo` adds the "QueryLens" wordmark next to it. The favicon is `public/favicon/favicon.png`.

@@ -30,7 +30,7 @@ src/
 │   ├── concepts/          "How it works"
 │   ├── guides/
 │   └── reference/
-└── styles/theme.css       Midnight Teal mapped onto Starlight's variables
+└── styles/theme.css       Abyssal Blue mapped onto Starlight's variables
 ```
 
 The sidebar order is set in `astro.config.mjs`. Diagrams are Mermaid code blocks, rendered in the browser by `astro-mermaid` with the same palette as the site.

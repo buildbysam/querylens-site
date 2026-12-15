@@ -116,7 +116,7 @@ The colours, type and components are described in the [design system](/reference
 
 ## Accessibility
 
-- A 2 px teal focus ring with a 2 px offset on every focusable element.
+- A 2 px focus ring in `brand-400` with a 2 px offset on every focusable element.
 - Status is always a dot, a label and a colour, never colour alone. Regions that update use `role="status"` and `aria-live="polite"`.
 - Modals trap focus, close on Esc, focus their first field and return focus to the trigger.
 - Decorative icons are hidden from assistive technology; icon-only buttons have labels.

@@ -3,20 +3,20 @@ import starlight from '@astrojs/starlight';
 import mermaid from 'astro-mermaid';
 import { defineConfig } from 'astro/config';
 
-// Abyssal Blue, the palette used by the QueryLens application itself. Mermaid needs literal
+// Minimalist Elegance, the palette used by the QueryLens application itself. Mermaid needs literal
 // colours, so these mirror the --ql-* tokens in src/styles/theme.css; keep the two in sync.
 const palette = {
-	app: '#080D18',
-	sidebar: '#101A2A',
-	surface: '#19283B',
-	elevated: '#22334A',
-	border: '#2B4058',
-	textPrimary: '#EAF1F8',
-	textSecondary: '#9AADC2',
-	textMuted: '#687D94',
-	brand600: '#287F9F',
-	brand900: '#17445B',
-	chart: ['#55B8D5', '#60A5FA', '#A78BFA', '#34D399', '#FBBF24', '#F472B6'],
+	app: '#12141B',
+	sidebar: '#1B1E28',
+	surface: '#242735',
+	elevated: '#2D3142',
+	border: '#3F4A5C',
+	textPrimary: '#F2F2F2',
+	textSecondary: '#BFC0C0',
+	textMuted: '#989A9A',
+	brand600: '#EF8354',
+	brand900: '#3B1505',
+	chart: ['#EF8354', '#8E9BB2', '#BFC0C0', '#F9CDBA', '#B4BDCC', '#71799E'],
 };
 
 const font = '"JetBrains Mono", ui-monospace, monospace';
@@ -55,6 +55,16 @@ export default defineConfig({
 					borderRadius: '0.5rem',
 					borderColor: palette.elevated,
 					codeBackground: palette.sidebar,
+					// shell blocks render as terminal frames, which otherwise take the theme's own colours
+					frames: {
+						terminalBackground: palette.sidebar,
+						terminalTitlebarBackground: palette.surface,
+						terminalTitlebarBorderBottomColor: palette.elevated,
+						terminalTitlebarDotsForeground: palette.border,
+						editorBackground: palette.sidebar,
+						editorTabBarBackground: palette.surface,
+						editorActiveTabBackground: palette.sidebar,
+					},
 					codeFontFamily: font,
 					uiFontFamily: font,
 				},

@@ -1,6 +1,6 @@
 /*
  * QueryLens site theme.
- * Maps the application's Abyssal Blue tokens onto Starlight's variables so the docs look like
+ * Maps the application's Minimalist Elegance tokens onto Starlight's variables so the docs look like
  * the product. The application is dark only, so only the dark theme is defined.
  * The --ql-* values match the @theme block in querylens/src/global.css; keep them in sync, and
  * keep the Mermaid palette in astro.config.mjs in sync with both.
@@ -10,43 +10,45 @@
 :root[data-theme='dark'] {
 	color-scheme: dark;
 
-	/* backgrounds */
-	--ql-app: #080d18;
-	--ql-sidebar: #101a2a;
-	--ql-surface: #19283b;
-	--ql-elevated: #22334a;
+	/* backgrounds: jet black */
+	--ql-app: #12141b;
+	--ql-sidebar: #1b1e28;
+	--ql-surface: #242735;
+	--ql-elevated: #2d3142;
 
-	/* borders */
-	--ql-border: #2b4058;
-	--ql-border-subtle: #1d2c40;
+	/* borders: blue slate */
+	--ql-border: #3f4a5c;
+	--ql-border-subtle: #2f3745;
 
-	/* typography */
-	--ql-text-primary: #eaf1f8;
-	--ql-text-secondary: #9aadc2;
-	--ql-text-muted: #687d94;
+	/* typography: silver */
+	--ql-text-primary: #f2f2f2;
+	--ql-text-secondary: #bfc0c0;
+	--ql-text-muted: #989a9a;
+	/* text on brand (coral) backgrounds */
+	--ql-text-inverse: #12141b;
 
-	/* brand: Abyssal Blue */
-	--ql-brand-100: #c1eaf4;
-	--ql-brand-400: #55b8d5;
-	--ql-brand-500: #369dbd;
-	--ql-brand-600: #287f9f;
-	--ql-brand-900: #17445b;
-	/* primary hover: brand-600 darkened so white labels stay readable, as in the application */
-	--ql-brand-700: color-mix(in srgb, var(--ql-brand-600) 85%, black);
+	/* brand: coral glow */
+	--ql-brand-100: #f9cdba;
+	--ql-brand-400: #ef8354;
+	--ql-brand-500: #f29a75;
+	--ql-brand-600: #ef8354;
+	/* primary hover: lighter coral, so the dark label gains contrast, as in the application */
+	--ql-brand-700: #f29a75;
+	--ql-brand-900: #3b1505;
 
-	/* semantic colours */
+	/* semantic colours; the palette has no green, amber or red, so those keep their own values */
 	--ql-success: #34d399;
 	--ql-warning: #fbbf24;
 	--ql-danger: #f87171;
-	--ql-info: #60a5fa;
+	--ql-info: #b4bdcc;
 
 	/* chart colours */
-	--ql-chart-1: #55b8d5;
-	--ql-chart-2: #60a5fa;
-	--ql-chart-3: #a78bfa;
-	--ql-chart-4: #34d399;
-	--ql-chart-5: #fbbf24;
-	--ql-chart-6: #f472b6;
+	--ql-chart-1: #ef8354;
+	--ql-chart-2: #8e9bb2;
+	--ql-chart-3: #bfc0c0;
+	--ql-chart-4: #f9cdba;
+	--ql-chart-5: #b4bdcc;
+	--ql-chart-6: #71799e;
 
 	/* typography: JetBrains Mono everywhere, as in the application */
 	--sl-font: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
@@ -68,7 +70,7 @@
 	--sl-color-accent: var(--ql-brand-600);
 	--sl-color-accent-high: var(--ql-brand-400);
 	--sl-color-text-accent: var(--ql-brand-400);
-	--sl-color-text-invert: #ffffff;
+	--sl-color-text-invert: var(--ql-text-inverse);
 
 	/* surfaces */
 	--sl-color-bg: var(--ql-app);
@@ -98,7 +100,7 @@
 	--sl-color-blue-low: color-mix(in srgb, var(--ql-info) 25%, var(--ql-app));
 	--sl-color-blue-high: color-mix(in srgb, var(--ql-info) 35%, var(--ql-text-primary));
 
-	/* Starlight uses purple for tips and accented cards; QueryLens uses its brand blue */
+	/* Starlight uses purple for tips and accented cards; QueryLens uses its brand coral */
 	--sl-color-purple: var(--ql-brand-400);
 	--sl-color-purple-low: var(--ql-brand-900);
 	--sl-color-purple-high: var(--ql-brand-100);
@@ -113,7 +115,7 @@ body {
 	letter-spacing: -0.01em;
 }
 
-/* Primary buttons match the application's: brand fill, white label, 8px radius */
+/* Primary buttons match the application's: brand fill, dark label, 8px radius */
 .sl-link-button {
 	border-radius: 0.5rem;
 	font-weight: 500;
@@ -121,12 +123,12 @@ body {
 .sl-link-button.primary {
 	background: var(--ql-brand-600);
 	border-color: var(--ql-brand-600);
-	color: #ffffff;
+	color: var(--ql-text-inverse);
 }
 .sl-link-button.primary:hover {
 	background: var(--ql-brand-700);
 	border-color: var(--ql-brand-700);
-	color: #ffffff;
+	color: var(--ql-text-inverse);
 }
 .sl-link-button.secondary {
 	background: var(--ql-surface);
@@ -190,7 +192,7 @@ body {
 	overflow-x: auto;
 }
 
-/* Focus ring in the brand blue: brand-400 keeps 3:1 or better on every background */
+/* Focus ring in the brand coral: brand-400 keeps 3:1 or better on every background */
 :focus-visible {
 	outline: 2px solid var(--ql-brand-400);
 	outline-offset: 2px;

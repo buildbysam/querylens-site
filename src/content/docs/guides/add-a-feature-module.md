@@ -35,7 +35,7 @@ For interactive behaviour:
 3. Add the entry to `PAGE_SCRIPTS` in `src/shared/views/assets.ts` and pass its key to the layout's `script` prop.
 4. Reference the component from JSX with `x-data={alpineData("name", options)}`.
 
-Use only the Abyssal Blue token utilities for styling (`bg-surface`, `text-text-muted`, `bg-brand-600` and so on). Hex colours in JSX are not used anywhere in the codebase. See the [design system](/reference/design-system/).
+Use only the palette token utilities for styling (`bg-surface`, `text-text-muted`, `bg-brand-600` and so on). Hex colours in JSX are not used anywhere in the codebase. See the [design system](/reference/design-system/).
 
 ## 4. Mount the router
 

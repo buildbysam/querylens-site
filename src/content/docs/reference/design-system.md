@@ -1,37 +1,37 @@
 ---
 title: Design system
-description: The Abyssal Blue palette, typography, components and icons used by the QueryLens interface.
+description: The Minimalist Elegance palette, typography, components and icons used by the QueryLens interface.
 ---
 
-QueryLens has a single dark theme called Abyssal Blue: deep navy surfaces, cool grey text and an ocean blue accent. This site uses the same tokens.
+QueryLens has a single dark theme built on the Minimalist Elegance palette: jet black surfaces, silver text, blue slate borders and a coral accent. This site uses the same tokens.
 
 ## Colour tokens
 
 The palette is defined once, in the `@theme` block of `src/global.css`. Each token is both a Tailwind utility and a CSS variable, for example `bg-surface` and `var(--color-surface)`. Tailwind's default palette is removed, so these are the only colours that exist and no hex value appears in JSX.
 
-A few tokens the interface needs are not separate colours. They are derived from the palette in `global.css` with `color-mix()` or by pointing at another token, so the hex values below are the whole palette.
+Every value below is a shade from the palette, with two exceptions. The palette has no green, amber or red, so the status colours keep their own values, and their backgrounds are mixed from them with `color-mix()`. A few tokens simply point at another token.
 
 ### Brand
 
 | Token | Value | Used for |
 | --- | --- | --- |
-| `brand-100` | `#C1EAF4` | Light accent text on brand backgrounds |
-| `brand-400` | `#55B8D5` | Links, selected navigation text, the focus ring |
-| `brand-500` | `#369DBD` | Bright accent |
-| `brand-600` | `#287F9F` | Primary buttons |
-| `brand-700` | `brand-600` darkened by 15% | Primary button hover |
-| `brand-900` | `#17445B` | Selected navigation background |
+| `brand-100` | `#F9CDBA` | Light accent text on brand backgrounds |
+| `brand-400` | `#EF8354` | Links, selected navigation text, the focus ring |
+| `brand-500` | `#F29A75` | Bright accent |
+| `brand-600` | `#EF8354` | Primary buttons |
+| `brand-700` | `#F29A75` | Primary button hover |
+| `brand-900` | `#3B1505` | Selected navigation background |
 
-The primary hover goes darker rather than lighter on purpose: white text on `brand-600` has a contrast ratio of 4.5:1, and darkening raises it to 5.9:1, while `brand-500` would drop it to 3.1:1.
+Primary buttons carry dark text, because white on coral only reaches 2.6:1. For the same reason the hover goes lighter rather than darker: dark text on `brand-600` is 7.0:1, and on `brand-700` it rises to 8.5:1.
 
 ### Surfaces
 
 | Token | Value | Used for |
 | --- | --- | --- |
-| `app` | `#080D18` | Page background |
-| `sidebar` | `#101A2A` | Sidebar |
-| `surface` | `#19283B` | Cards and panels |
-| `elevated` | `#22334A` | Popovers and raised elements |
+| `app` | `#12141B` | Page background |
+| `sidebar` | `#1B1E28` | Sidebar |
+| `surface` | `#242735` | Cards and panels |
+| `elevated` | `#2D3142` | Popovers and raised elements |
 | `table-header`, `hover` | same as `elevated` | Table headers and hovered rows |
 | `input` | same as `sidebar` | Form fields |
 
@@ -39,14 +39,14 @@ The primary hover goes darker rather than lighter on purpose: white text on `bra
 
 | Token | Value | Used for |
 | --- | --- | --- |
-| `text-primary` | `#EAF1F8` | Body text and headings |
-| `text-secondary` | `#9AADC2` | Supporting text |
-| `text-muted` | `#687D94` | Hints and metadata |
-| `text-inverse` | `#FFFFFF` | Text on brand buttons |
-| `border` | `#2B4058` | Inputs, popovers, secondary buttons |
-| `border-subtle` | `#1D2C40` | Cards and dividers |
+| `text-primary` | `#F2F2F2` | Body text and headings |
+| `text-secondary` | `#BFC0C0` | Supporting text |
+| `text-muted` | `#989A9A` | Hints and metadata |
+| `text-inverse` | `#12141B` | Text on brand buttons |
+| `border` | `#3F4A5C` | Inputs, popovers, secondary buttons |
+| `border-subtle` | `#2F3745` | Cards and dividers |
 | `border-focus` | same as `brand-400` | Focused fields |
-| `border-hover` | same as `text-muted` | Hovered fields |
+| `border-hover` | `#687A99` | Hovered fields |
 
 ### Status
 
@@ -55,23 +55,23 @@ The primary hover goes darker rather than lighter on purpose: white text on `bra
 | `success` | `#34D399` | 25% of the colour over `app` |
 | `warning` | `#FBBF24` | 25% of the colour over `app` |
 | `danger` | `#F87171` | 25% of the colour over `app` |
-| `info` | `#60A5FA` | 25% of the colour over `app` |
+| `info` | `#B4BDCC` | 25% of the colour over `app` |
 | `inactive` | same as `text-muted` | |
 
-The backgrounds are the `success-bg`, `warning-bg`, `danger-bg` and `info-bg` tokens. Each status colour reads at better than 4.5:1 on its own background. Status colours are used only for status, never for decoration, and always together with a label.
+The backgrounds are the `success-bg`, `warning-bg`, `danger-bg` and `info-bg` tokens. The interface lays them over cards at 20 to 40% opacity, where every status colour reads at better than 4.5:1. Status colours are used only for status, never for decoration, and always together with a label.
 
 ### Charts
 
 | Token | Value |
 | --- | --- |
-| `chart-1` | `#55B8D5` |
-| `chart-2` | `#60A5FA` |
-| `chart-3` | `#A78BFA` |
-| `chart-4` | `#34D399` |
-| `chart-5` | `#FBBF24` |
-| `chart-6` | `#F472B6` |
+| `chart-1` | `#EF8354` |
+| `chart-2` | `#8E9BB2` |
+| `chart-3` | `#BFC0C0` |
+| `chart-4` | `#F9CDBA` |
+| `chart-5` | `#B4BDCC` |
+| `chart-6` | `#71799E` |
 
-Use the series in order. The interface has no charts today; the tokens are there so any future chart, and the diagrams on this site, share one set of colours.
+Use the series in order. The interface has no charts today; the tokens are there so any future chart, and the diagrams on this site, share one set of colours. Dark labels on `chart-6` reach only 4.3:1, so put labels for a sixth series outside the shape.
 
 ### Common combinations
 
@@ -87,15 +87,16 @@ Use the series in order. The interface has no charts today; the tokens are there
 
 | Pair | Ratio |
 | --- | --- |
-| `text-primary` on `surface` | 13.1:1 |
-| `text-secondary` on `surface` | 6.5:1 |
-| `text-muted` on `app` | 4.6:1 |
-| `text-muted` on `surface` | 3.5:1 |
-| `brand-400` on `app` | 8.5:1 |
-| `brand-400` on `brand-900` | 4.6:1 |
-| White on `brand-600` | 4.5:1 |
+| `text-primary` on `surface` | 13.2:1 |
+| `text-secondary` on `surface` | 8.1:1 |
+| `text-muted` on `app` | 6.5:1 |
+| `text-muted` on `surface` | 5.2:1 |
+| `text-muted` on `elevated` | 4.6:1 |
+| `brand-400` on `app` | 7.0:1 |
+| `brand-400` on `brand-900` | 6.2:1 |
+| `text-inverse` on `brand-600` | 7.0:1 |
 
-`text-muted` is meant for secondary labels and metadata. On cards and raised surfaces it falls below 4.5:1, so do not use it for anything a user has to read to complete a task.
+Every text colour passes 4.5:1 on every surface, including `text-muted` on raised elements. Borders sit at about 2:1 against their background: they mark edges, and nothing depends on seeing them.
 
 Tailwind only scans `src/` and `public/js/` for class names (`@source` in `global.css`), so local and Docker builds produce the same CSS.
 
@@ -124,4 +125,4 @@ To add an icon, put `public/images/icons/<name>.svg` in place and add the name t
 
 ## Logo
 
-The mark is `public/images/querylens.webp`, with `querylens.png` as a fallback: a blue database and magnifier, in `brand-400`, on a dark rounded tile. It contains no wordmark. `LogoMark` renders the image in a `<picture>` element, and `Logo` adds the "QueryLens" wordmark next to it. The favicon is `public/favicon/favicon.png`.
+The mark is `public/images/querylens.webp`, with `querylens.png` as a fallback: a blue database and magnifier on a dark rounded tile. It still uses the previous palette's blue, not the current coral. It contains no wordmark. `LogoMark` renders the image in a `<picture>` element, and `Logo` adds the "QueryLens" wordmark next to it. The favicon is `public/favicon/favicon.png`.

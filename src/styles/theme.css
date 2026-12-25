@@ -15,6 +15,8 @@
 	--ql-sidebar: #1b1e28;
 	--ql-surface: #242735;
 	--ql-elevated: #2d3142;
+	/* cards: the surface at reduced opacity, so they sit lighter on the page background */
+	--ql-card: color-mix(in srgb, var(--ql-surface) 60%, transparent);
 
 	/* borders: blue slate */
 	--ql-border: #3f4a5c;
@@ -174,11 +176,14 @@ body {
 	border-radius: 0.25rem;
 }
 
-/* Cards: surface background, subtle border, square-ish corners */
+/* Cards: translucent surface, subtle border, square-ish corners */
 .card {
-	background-color: var(--ql-surface);
+	background-color: var(--ql-card);
 	border-color: var(--ql-border-subtle);
 	border-radius: 0.75rem;
+}
+.sl-link-card {
+	background-color: var(--ql-card);
 }
 
 /* Mermaid diagrams sit in a framed surface so they read as figures */

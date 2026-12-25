@@ -29,6 +29,7 @@ For each variable the first source that defines it wins:
 | `JWT_REFRESH_SECRET` | Yes | | Signs the 7 day refresh tokens. |
 | `ENCRYPTION_KEY` | Yes | | Encrypts monitored database passwords. Never change it once databases are registered. |
 | `COLLECTION_INTERVAL_SECONDS` | No | `60` | Collection interval, 10 to 3600. |
+| `SNAPSHOT_RETENTION_DAYS` | No | `0` | Deletes snapshots older than this many days, 0 to 3650. `0` keeps every snapshot. The cleanup runs at most once an hour; see [snapshot storage](/concepts/snapshot-storage/#growth). |
 | `LOG_LEVEL` | No | | Accepted values `error` to `verbose`. Validated but currently not applied; see [known limitations](/reference/limitations/). |
 | `LOG_FILE_PATH` | No | `logs` | Directory for log files. Must be an absolute path when set. |
 

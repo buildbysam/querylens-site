@@ -11,13 +11,13 @@ The obvious alternative is a table per view with a column per field. QueryLens a
 
 - **Any view fits.** Adding a view to the collector needs no migration. The [add a collected view](/guides/add-a-collected-view/) guide is a single list entry.
 - **Server versions differ.** `pg_stat_activity` and friends gain and lose columns between PostgreSQL releases. A document stores whatever the server returned.
-- **Nothing is interpreted.** The collector does not decide which columns matter. You see what PostgreSQL reported.
+- **Nothing is interpreted.** The collector does not decide which columns matter. It stores every column PostgreSQL reported for the registered database; the dashboard works out its figures when the data is read.
 
 ## Why `json` and not `jsonb`
 
 The `payload` column is `json`. PostgreSQL's `jsonb` type reorders object keys, which would scramble the columns of every view. `json` stores the text as it was written, so the column order the view defines survives storage, the API and the table on screen.
 
-The cost is that `json` cannot be indexed or queried as efficiently. QueryLens never queries inside a payload; it always reads whole snapshots, so the trade is free in practice.
+The cost is that `json` cannot be indexed or queried as efficiently. QueryLens never queries inside a payload in SQL; it reads whole snapshots and works with the rows in the application, so the trade is free in practice.
 
 ## What a payload looks like
 
@@ -42,26 +42,31 @@ Numbers and booleans become JSON numbers and booleans; timestamps, intervals, ad
 
 ## Writing
 
-Snapshots are append-only. The collector inserts one row per collected view per database per cycle, and nothing ever updates or deletes a snapshot. All snapshots written during one visit to a database share the same `captured_at`, so a full set of views from one moment can always be put back together.
+Snapshots are append-only. The collector inserts one row per collected view per database per cycle, and nothing ever updates a snapshot. The only deletes are the optional retention cleanup described under [growth](#growth) and the cascade when a database is removed. All snapshots written during one visit to a database share the same `captured_at`, so a full set of views from one moment can always be put back together.
 
 ## Reading
 
-Two read paths cover everything the interface needs. Both live in `src/modules/snapshots`.
+Three read paths cover everything the interface needs. They live in `src/modules/snapshots`.
 
 | Function | Used by | Returns |
 | --- | --- | --- |
-| `latestSnapshots(databaseId, view?)` | Snapshot viewer, `GET /api/snapshots/latest` | The newest snapshot of each view, in configured view order, or of one view. |
+| `latestSnapshots(databaseId, view?)` | Dashboard, `GET /api/snapshots/latest` | The newest snapshot of each view, in configured view order, or of one view. |
 | `recentSnapshots(databaseId, view, limit)` | `GET /api/snapshots` | The newest snapshots of one view, up to 20, newest first. |
+| `snapshotHistory(databaseId, view, since, maxPoints)` | Dashboard charts | Snapshots since a moment, oldest first, thinned to evenly spaced captures. It reads ids first and payloads only for the captures it keeps, so a 24 hour chart never loads every snapshot. |
+
+Every read path passes the rows through `scopeRows` in `src/modules/snapshots/scope.ts`. Snapshots from older versions of QueryLens hold every database on the server; `scopeRows` keeps only the registered database's rows, so old and new snapshots look the same to everything above it. The dashboard summaries in `src/modules/dashboard/service.ts` are built on these functions and never touch the table directly.
 
 The index `snapshots_database_view_captured_idx` on `(database_id, view_name, captured_at DESC)` makes both lookups cheap regardless of how many snapshots have accumulated.
 
-Reading never triggers a collection. The viewer polls stored data; only the scheduler talks to monitored databases.
+Reading never triggers a collection. The dashboard polls stored data; only the scheduler talks to monitored databases.
 
 ## Growth
 
-There is no automatic retention. Each registered database adds up to five snapshot rows per interval: with the default 60 seconds, that is 7,200 rows a day per database. The size of each row depends on the view. `pg_stat_activity` on a busy server or `pg_stat_statements` with many distinct statements are the largest.
+Each registered database adds up to five snapshot rows per interval: with the default 60 seconds, that is 7,200 rows a day per database. The size of each row depends on the view. `pg_stat_activity` on a busy database or `pg_stat_statements` with many distinct statements are the largest.
 
-Plan disk space accordingly, or prune old rows yourself. Deleting snapshots older than a cutoff is safe because nothing refers to them:
+Set `SNAPSHOT_RETENTION_DAYS` to keep only recent history. With a value above 0, the collector deletes snapshots older than that many days, at most once an hour, after a collection cycle. The cleanup only touches QueryLens's own `snapshots` table, never a monitored database, and a failed cleanup is logged without affecting collection. The default, 0, keeps every snapshot.
+
+The dashboard reads at most 24 hours of history, so any retention of a day or more keeps it complete. You can also prune by hand; deleting snapshots older than a cutoff is safe because nothing refers to them:
 
 ```sql
 DELETE FROM snapshots WHERE captured_at < now() - interval '30 days';

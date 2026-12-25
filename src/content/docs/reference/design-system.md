@@ -71,7 +71,7 @@ The backgrounds are the `success-bg`, `warning-bg`, `danger-bg` and `info-bg` to
 | `chart-5` | `#B4BDCC` |
 | `chart-6` | `#71799E` |
 
-Use the series in order. The interface has no charts today; the tokens are there so any future chart, and the diagrams on this site, share one set of colours. Dark labels on `chart-6` reach only 4.3:1, so put labels for a sixth series outside the shape.
+Use the series in order. The dashboard's charts and ranked bars use them, and so do the diagrams on this site. A series that carries a status, such as sessions idle in a transaction, uses the status colour instead. Dark labels on `chart-6` reach only 4.3:1, so put labels for a sixth series outside the shape.
 
 ### Common combinations
 

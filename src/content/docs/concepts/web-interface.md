@@ -3,7 +3,7 @@ title: Web interface
 description: Server-rendered pages, the small amount of Alpine.js on top, and how client modules are loaded.
 ---
 
-The interface is rendered on the server with Hono JSX. Alpine.js adds behaviour where a page needs it: dropdowns, modals, the register form, the snapshot viewer's polling and the health page's auto refresh. There is no client-side router and no bundler.
+The interface is rendered on the server with Hono JSX. Alpine.js adds behaviour where a page needs it: dropdowns, modals, the register form, the dashboard's polling and charts and the health page's auto refresh. There is no client-side router and no bundler.
 
 ## Pages and layouts
 
@@ -11,7 +11,7 @@ The interface is rendered on the server with Hono JSX. Alpine.js adds behaviour 
 | --------------- | ---------------- | ------------------ | --------------------------------- |
 | Sign in         | `/login`         | `AuthLayout`       | `modules/pages/LoginPage.tsx`     |
 | Databases       | `/app/databases` | `AppLayout`        | `modules/pages/DatabasesPage.tsx` |
-| Snapshots       | `/app/snapshots` | `AppLayout`        | `modules/pages/SnapshotsPage.tsx` |
+| Dashboard       | `/app/snapshots` | `AppLayout`        | `modules/pages/DashboardPage.tsx` |
 | Platform health | `/health`        | `AppLayout`        | `modules/pages/HealthPage.tsx`    |
 | Error pages     | any failure      | `StandaloneLayout` | `modules/pages/ErrorPage.tsx`     |
 
@@ -34,6 +34,7 @@ All client code is plain JavaScript in `public/js/`, served as ES modules exactl
 public/js/
 ├── app.js            loaded on every page: registers shared components, starts Alpine
 ├── vendor/alpine.js  the only place Alpine is imported, pinned to 3.14.9
+├── vendor/uplot.js   uPlot charts, served by the server from node_modules (see below)
 ├── lib/              helpers without Alpine: dom.js, http.js, time.js
 ├── components/       shared components: app-shell, copyable, dropdown, modal, password-reveal, toasts
 ├── features/         page behaviour, one folder per feature
@@ -46,12 +47,12 @@ Files in `components/` and `features/` export plain factory functions and never 
 sequenceDiagram
     participant H as HTML document
     participant A as /js/app.js
-    participant P as /js/pages/snapshots.js
+    participant P as /js/pages/dashboard.js
     participant AL as Alpine
     H->>A: script type=module
     A->>AL: Alpine.data(shared components)
     H->>P: script type=module
-    P->>AL: Alpine.data("snapshotViewer", ...)
+    P->>AL: Alpine.data("dashboard", ...)
     Note over H: modules finish before DOMContentLoaded
     H->>A: DOMContentLoaded
     A->>AL: Alpine.start()
@@ -70,39 +71,49 @@ Server values reach a component as arguments in its `x-data` attribute, built wi
 bodyData={alpineData("registerDatabase", { modalId: MODAL_ID, openOnLoad })}
 ```
 
-`alpineData()` turns the name and arguments into a call expression, `registerDatabase({"modalId":"register-database","openOnLoad":false})`, with each argument passed through `JSON.stringify`. JSX escapes it as an attribute value. Large initial data, such as the snapshot rows, goes into a `<script type="application/json">` block instead, with `<`, U+2028 and U+2029 escaped.
+`alpineData()` turns the name and arguments into a call expression, `registerDatabase({"modalId":"register-database","openOnLoad":false})`, with each argument passed through `JSON.stringify`. JSX escapes it as an attribute value. Large initial data, such as the dashboard's first section, goes into a `<script type="application/json">` block instead, with `<`, U+2028 and U+2029 escaped.
 
-## Snapshot polling
+## Dashboard
 
 ```mermaid
 flowchart LR
-    render["Server renders the page<br/>with the latest snapshot"] --> table["Alpine renders the table"]
-    table --> wait{"30 s passed and<br/>tab visible?"}
-    wait -->|yes| fetch["GET /api/snapshots/latest<br/>?database&view"]
-    fetch --> swap["Replace rows in place"]
+    render["Server renders the page<br/>with the first section's data"] --> draw["Alpine renders figures, bars and tables<br/>uPlot draws the charts"]
+    draw --> wait{"30 s passed and<br/>tab visible?"}
+    wait -->|yes| fetch["GET /api/dashboard<br/>?database&section&range"]
+    fetch --> swap["Redraw in place"]
     swap --> wait
-    manual["Refresh button or view change"] --> fetch
+    manual["Refresh, section or range change"] --> fetch
 ```
 
-The viewer never polls while the tab is hidden. When the tab becomes visible again and 30 seconds have passed since the last fetch, it fetches straight away. If a fetch fails, the data already on screen stays visible with a retry message. Polling only reads stored snapshots; it never starts a collection.
+The server works out every figure in `src/modules/dashboard/service.ts`; the page only formats and draws. Values arrive as numbers with a unit (`count`, `percent`, `ms`, `seconds`, `bytes`, `perMinute`, `timestamp` or `text`), and `features/dashboard/format.js` turns them into text, so a value reads the same in a figure, a chart and a table.
 
-## Columns from data
+The dashboard never polls while the tab is hidden. When the tab becomes visible again and 30 seconds have passed since the last fetch, it fetches straight away. If a fetch fails, the data already on screen stays visible with a retry message. Polling only reads stored snapshots; it never starts a collection.
 
-The viewer has no per-view configuration. `features/snapshots/columns.js` derives the table from the payload:
+### Charts
+
+Charts over time use [uPlot](https://github.com/leeoniya/uPlot), an npm dependency. The server maps `/js/vendor/uplot.js` to `node_modules/uplot/dist/uPlot.esm.js`, so development and production load the same file and nothing is copied at build time. Its base stylesheet is bundled into `/css/styles.css` through an `@import` in `src/global.css`.
+
+`features/dashboard/charts.js` reads the colour tokens (`--color-chart-1` and so on) and the font from the page when it draws, so the charts follow the theme without a second copy of the palette. uPlot's own legend is off; an HTML legend above each chart shows the values under the cursor, and each chart has a text summary for screen readers. Ranked lists such as the largest tables are plain HTML bars, not uPlot.
+
+Chart instances are kept outside Alpine's reactive state, because Alpine would otherwise wrap them in proxies, and are destroyed before every redraw.
+
+### All columns
+
+Each section's **All columns** panel loads the latest snapshot from `GET /api/snapshots/latest` when it is first opened:
 
 - **Columns** are the keys of the first row, in order, so the table follows the view's own column order.
-- **Headers** are the keys in title case: `xact_commit` becomes "Xact Commit".
-- **Numeric columns** are those whose first non-null value (looking at up to 50 rows) is a number or numeric text. They are right aligned with tabular figures.
-- **Null** shows as `-`; arrays and objects show as JSON.
+- **Headers** come from `features/dashboard/labels.js`, which maps PostgreSQL column names to readable labels with a short explanation; unknown columns are title-cased.
+- **Numeric columns** are those whose first non-null value (looking at up to 50 rows) is a number or numeric text (`features/dashboard/raw-columns.js`). They are right aligned with tabular figures and grouped, except identifiers.
+- **Null** shows as `-`, timestamps use the browser's local time, and arrays and objects show as JSON.
 
-| State                                 | Shown when                                                                                  |
-| ------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Table                                 | The latest snapshot of the view has rows.                                                   |
-| "This view returned no rows"          | The latest snapshot is empty.                                                               |
-| Skeleton                              | A different view is loading.                                                                |
-| "No snapshots collected yet"          | The database has no snapshots at all.                                                       |
-| "View not available on this database" | Other views exist but not this one, for example `pg_stat_statements` without the extension. |
-| "Couldn't load snapshots." with Retry | A fetch failed.                                                                             |
+| State | Shown when |
+| --- | --- |
+| Figures, charts and tables | The latest snapshot of the section's view exists. |
+| Skeleton | A different section is loading. |
+| "No statistics collected yet" | The database has no snapshots at all. |
+| "Query statistics are turned off" | Queries section without `pg_stat_statements`. |
+| "Not available on this database" | Other views exist but not this one. |
+| "Couldn't load the dashboard." with Retry | A fetch failed. |
 
 ## In-place refresh
 

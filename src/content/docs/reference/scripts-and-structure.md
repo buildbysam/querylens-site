@@ -47,11 +47,12 @@ description: The pnpm scripts, the repository layout and what each module expose
     ├── types.ts                 Hono context variables
     ├── modules/
     │   ├── auth/                /login, /auth/login, /auth/logout
-    │   ├── collector/           views, service, scheduler, in-memory status
+    │   ├── collector/           views, service, scheduler, retention, in-memory status
+    │   ├── dashboard/           figures, charts and tables for each dashboard section
     │   ├── databases/           /api/databases
     │   ├── health/              checks, sampler, /health, /healthz, /readyz
     │   ├── pages/               page compositions and the error template
-    │   └── snapshots/           /api/views, /api/snapshots
+    │   └── snapshots/           /api/views, /api/snapshots, /api/dashboard, database scoping
     └── shared/
         ├── db/                  schema, relations, connection pool
         ├── lib/                 crypto, sessions, JWTs, cookies, pg client, events
@@ -67,8 +68,9 @@ Source files import each other through the `@/` alias, which points at `src/`. I
 | --- | --- | --- |
 | Authentication | Sign in and sessions | `auth` router |
 | Databases | Registration and connection testing | `databasesApi`, `listDatabases()`, `testConnection()`, `registerDatabase()` |
-| Collector | Scheduled collection and storage | `startScheduler()`, `stopScheduler()`, `resumeScheduler()`, `getSchedulerSnapshot()`, `createScheduler()`, `collectDatabase()`, `collectAll()` |
-| Snapshots | Read access to stored snapshots | `snapshotsApi`, `listViews()`, `latestSnapshots()`, `recentSnapshots()` |
+| Collector | Scheduled collection, storage and retention | `startScheduler()`, `stopScheduler()`, `resumeScheduler()`, `getSchedulerSnapshot()`, `createScheduler()`, `collectDatabase()`, `collectAll()`, `pruneSnapshots()` |
+| Snapshots | Read access to stored snapshots, limited to one database | `snapshotsApi`, `listViews()`, `latestSnapshots()`, `recentSnapshots()`, `snapshotHistory()`, `resolveScope()`, `scopeRows()` |
+| Dashboard | Section summaries for the dashboard | `dashboardSection()`, `DASHBOARD_SECTIONS`, `sectionForView()`, `RANGES` |
 | Health | Platform checks | `health` router, `probes` router, `runHealthChecks()`, `sampleNow()`, `getLatestReport()`, `startHealthSampler()` |
 | Pages | Server-rendered pages | `pages` router and page components |
 

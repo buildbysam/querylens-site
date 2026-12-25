@@ -41,16 +41,18 @@ The code is organised by feature. Each module owns its routes, its logic and its
 | --- | --- | --- |
 | Authentication | `src/modules/auth` | Sign in, sign out and login validation. |
 | Databases | `src/modules/databases` | Registration, connection testing and the list with collection status. |
-| Collector | `src/modules/collector` | Scheduled collection and snapshot storage. |
-| Snapshots | `src/modules/snapshots` | Read access to stored snapshots (`/api/views`, `/api/snapshots`). |
+| Collector | `src/modules/collector` | Scheduled collection, snapshot storage and the optional retention cleanup. |
+| Snapshots | `src/modules/snapshots` | Read access to stored snapshots, limited to the registered database (`/api/views`, `/api/snapshots`, `/api/dashboard`). |
+| Dashboard | `src/modules/dashboard` | Figures, chart series and short tables worked out from snapshots. Read-only. |
 | Health | `src/modules/health` | Platform checks, the sampler, health routes and probes. |
-| Pages | `src/modules/pages` | Thin page compositions: login, databases, snapshots, health and the error template. |
+| Pages | `src/modules/pages` | Thin page compositions: login, databases, dashboard, health and the error template. |
 | Shared | `src/shared` | Metadata access, utilities, middleware, layouts and components. |
 
 ```mermaid
 flowchart TD
     pages["Pages"] --> databases["Databases"]
-    pages --> snapshots["Snapshots"]
+    pages --> dashboard["Dashboard"]
+    dashboard --> snapshots["Snapshots"]
     pages --> health["Health"]
     health --> collector["Collector"]
     databases --> collector

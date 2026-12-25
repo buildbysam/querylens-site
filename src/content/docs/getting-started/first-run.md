@@ -19,9 +19,9 @@ QueryLens tests the connection again on the server before saving, so a database 
 
 The collector runs once when the process starts and then once every `COLLECTION_INTERVAL_SECONDS` (60 by default). A newly registered database shows as **Pending** until the next cycle has visited it. After that its card shows whether it is reachable, when it was last checked, the server's uptime and how many views were collected.
 
-## 4. Browse the snapshots
+## 4. Open the dashboard
 
-Open **Snapshots**. Pick the database in the top bar and a view from the segmented control. The table shows the latest snapshot and checks for a newer one every 30 seconds while the tab is visible. See [browse snapshots](/guides/browse-snapshots/).
+Open **Dashboard**. Pick the database in the top bar and a section from the tabs: Overview, Connections, Tables, Indexes or Queries. The figures and tables appear after the first collection, the charts after a few more, and the page checks for new data every 30 seconds while the tab is visible. See [use the dashboard](/guides/browse-snapshots/).
 
 ## 5. Check platform health
 

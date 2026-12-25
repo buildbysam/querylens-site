@@ -8,7 +8,9 @@ These are deliberate simplifications or gaps in the current version. Each entry 
 | Limitation | Details | Workaround |
 | --- | --- | --- |
 | Single instance | Collection status, health history, internal events and rate limit counters live in memory. A second instance would collect every database twice. | Run one instance and let your supervisor restart it. |
-| No snapshot retention | Snapshots accumulate until you delete them. | Delete old rows on a schedule, for example `DELETE FROM snapshots WHERE captured_at < now() - interval '30 days'`. |
+| Snapshots kept forever by default | `SNAPSHOT_RETENTION_DAYS` is 0 unless you set it, so snapshots accumulate. | Set `SNAPSHOT_RETENTION_DAYS`, for example to `30`. |
+| Dashboard history is 24 hours | Charts cover the last 1, 6 or 24 hours; older snapshots are kept but not charted. | Query the `snapshots` table directly for longer periods. |
+| QueryLens's own queries in Queries | `pg_stat_statements` records the collector's own `SELECT`s on the monitored database, so they appear in the Queries section. | They are cheap and easy to recognise; a dedicated monitoring user makes them easy to tell apart. |
 | No TLS to monitored databases | Servers that require encrypted connections fail with "SSL negotiation failed". | Allow plain connections from the QueryLens host only, or keep QueryLens on the same private network. |
 | `LOG_LEVEL` not applied | The variable is validated but the logger always uses `info` in production and `debug` in development. | None needed for normal use. |
 | Logs only in files in production | Nothing but the start up and shutdown lines reaches standard output. | Read the files in `LOG_FILE_PATH`, or the `logs` volume in Docker. |
@@ -20,4 +22,4 @@ These are deliberate simplifications or gaps in the current version. Each entry 
 
 ## Out of scope by design
 
-Some things are not missing but deliberately left out to keep QueryLens small: dashboards and charts, alerting and notifications, a SQL console, a schema explorer, query plan visualisation, replication monitoring, CSV export, an audit log, live push over WebSockets or Server-Sent Events, external queues, and self-service sign up.
+Some things are not missing but deliberately left out to keep QueryLens small: alerting and notifications, a SQL console, a schema explorer, query plan visualisation, replication monitoring, CSV export, an audit log, live push over WebSockets or Server-Sent Events, external queues, and self-service sign up.

@@ -61,6 +61,7 @@ interface ApiResponse<T> {
 | `GET` | `/api/views` | List the collected views |
 | `GET` | `/api/snapshots` | Recent snapshots of one view |
 | `GET` | `/api/snapshots/latest` | Latest snapshot of each view |
+| `GET` | `/api/dashboard` | Figures, charts and table for one dashboard section |
 | `GET` | `/health` | Platform health page or JSON |
 | `POST` | `/health/scheduler/resume` | Resume a stopped scheduler |
 | `GET` | `/healthz` | Liveness probe, no session needed |
@@ -177,7 +178,7 @@ Tests the connection again, then stores the database with its password encrypted
 | `database` | No | A database ID. When given, `available` is true only for views with at least one snapshot for that database. |
 
 ```ts
-type Response = ApiResponse<{ name: string; description: string; available: boolean }[]>;
+type Response = ApiResponse<{ name: string; label: string; description: string; available: boolean }[]>;
 ```
 
 ### `GET /api/snapshots`
@@ -195,7 +196,7 @@ Returns snapshots of one view, newest first.
 | Query | Required | Description |
 | --- | --- | --- |
 | `database` | Yes | Database ID |
-| `view` | No | Limit the result to one view. The viewer uses this when polling. |
+| `view` | No | Limit the result to one view. The dashboard's **All columns** panel uses this. |
 
 Returns the latest snapshot of each view, in configured view order. Reading never triggers a collection.
 
@@ -209,7 +210,56 @@ interface SnapshotRecord {
 }
 ```
 
+Rows always belong to the requested database only. Snapshots collected before QueryLens filtered by database are filtered when they are read, and `rowCount` counts the rows that remain.
+
 Both snapshot endpoints return `400` for an invalid ID or unknown view name and `404` for an unknown database.
+
+## Dashboard
+
+### `GET /api/dashboard`
+
+| Query | Required | Description |
+| --- | --- | --- |
+| `database` | Yes | Database ID |
+| `section` | Yes | `overview`, `connections`, `tables`, `indexes` or `queries` |
+| `range` | No | `1h`, `6h` or `24h`, default `1h`. Used by the charts in `overview` and `connections`. |
+
+Returns what one section of the dashboard shows, worked out from the stored snapshots. Values are raw numbers with a unit; the page formats them.
+
+```ts
+type Unit = "count" | "percent" | "ms" | "seconds" | "bytes" | "perMinute" | "timestamp" | "text";
+
+interface DashboardData {
+  section: string;
+  range: "1h" | "6h" | "24h";
+  state: "ok" | "empty" | "unavailable";   // empty: nothing collected yet; unavailable: view not on this database
+  capturedAt: string | null;                // ISO 8601, the latest snapshot used
+  stats: { label: string; hint: string; value: number | null; unit: Unit; tone?: "warning" | "danger" }[];
+  charts: {
+    title: string; hint: string; unit: Unit;
+    times: number[];                        // seconds since the epoch
+    series: { label: string; values: (number | null)[]; color?: string }[];
+  }[];
+  bars: {
+    title: string; hint: string; unit: Unit;
+    parts?: [string, string];               // names of the two parts of a split bar
+    items: { label: string; title?: string; values: number[] }[];
+    emptyText: string;
+  }[];
+  table: {
+    title: string; hint: string;
+    columns: { key: string; label: string; hint?: string; unit: Unit; badgeKey?: string; wide?: boolean }[];
+    rows: Record<string, string | number | null>[];
+    total: number;                          // rows before the table was limited
+    emptyText: string;
+  } | null;
+  countersSince?: string | null;            // overview: last statistics reset
+}
+```
+
+Rates such as transactions per minute are differences between consecutive snapshots. A `null` in a chart series marks an interval where the counters were reset, for example by a server restart. Long ranges are thinned to at most 120 evenly spaced snapshots.
+
+Returns `400` for an invalid ID, section or range and `404` for an unknown database.
 
 ## Health
 
@@ -300,5 +350,5 @@ When the scheduler was already running, `resumed` is `false` and the message is 
 | `GET /login` | No | Sign in page. Signed-in users are sent on to `next`. |
 | `GET /app` | Yes | Redirects to `/app/databases`. |
 | `GET /app/databases` | Yes | Registered databases. `?register=1` opens the register form. |
-| `GET /app/snapshots` | Yes | Snapshot viewer. `?database=<id>&view=<name>`; defaults to the first database and its first available view. |
+| `GET /app/snapshots` | Yes | Dashboard. `?database=<id>&section=<name>&range=<1h\|6h\|24h>`; defaults to the first database, Overview and the last hour. An older `?view=<pg view>` opens the matching section. |
 | `GET /health` | Yes | Platform health. |

@@ -5,7 +5,7 @@ description: How QueryLens checks its own services, the thresholds it uses, and 
 
 QueryLens reports on itself in two ways. The `/health` page is for people: it shows each internal service, its recent history and an event log. The `/healthz` and `/readyz` probes are for machines: a container runtime or load balancer can call them without signing in.
 
-The health page never shows statistics from monitored databases. Those belong to the snapshot viewer.
+The health page never shows statistics from monitored databases. Those belong to the dashboard.
 
 ## The sampler
 
